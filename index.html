@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yameen &amp; Umar Army Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #555555;
+      --border: #e5e5e5;
+      --card-bg: #fafafa;
+      --accent: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 140px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .cart-pill {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h2 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card .desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .cart-toggle {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: none;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cart-drawer {
+      display: none;
+      max-height: 70vh;
+      overflow-y: auto;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-drawer.open {
+      display: block;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .form-grid input,
+    .form-grid textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 14px;
+      margin-bottom: 10px;
+    }
+
+    .note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Yameen &amp; Umar Army Store</h1>
+      <p>Direct WhatsApp Order Booking</p>
+    </div>
+    <button class="cart-pill" type="button" onclick="toggleCart()">
+      Your Cart (<span id="headerCount">0</span>)
+    </button>
+  </header>
+
+  <main>
+    <div class="section-title">Products</div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="cart-bar">
+    <button class="cart-toggle" type="button" onclick="toggleCart()">
+      <span>Your Cart · <span id="barCount">0</span> items</span>
+      <span>Total: ₹<span id="barTotal">0</span></span>
+    </button>
+    <div class="cart-drawer" id="cartDrawer">
+      <div id="cartItems"></div>
+
+      <div class="summary-row">
+        <span>Total Price</span>
+        <span>₹<span id="drawerTotal">0</span></span>
+      </div>
+
+      <form class="form-grid" onsubmit="bookOnWhatsApp(event)">
+        <input type="text" id="customerName" placeholder="Full Name" required />
+        <input type="tel" id="customerPhone" placeholder="Mobile Number" required />
+        <textarea id="customerAddress" rows="2" placeholder="Delivery Address" required></textarea>
+        <button class="btn" type="submit">Book on WhatsApp</button>
+      </form>
+      <p class="note">
+        Opens WhatsApp with your pre-filled order summary for <strong>+91 8195055909</strong>. Tap Send in WhatsApp to confirm payment &amp; delivery details.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "918195055909";
+
+    // Update product names, descriptions, and prices here as needed
+    const PRODUCTS = [
+      { id: 1, name: "Combat T-Shirt", desc: "Breathable olive fabric", price: 499 },
+      { id: 2, name: "Tactical Belt", desc: "Heavy-duty quick buckle", price: 599 },
+      { id: 3, name: "Trey Cover", desc: "Protective gear cover", price: 349 },
+      { id: 4, name: "Kit Bag", desc: "Spacious field duffel", price: 1299 }
+    ];
+
+    let cart = {};
+
+    function formatINR(num) {
+      return Number(num).toLocaleString("en-IN");
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="card">
+          <div>
+            <h2>${p.name}</h2>
+            <p class="desc">${p.desc}</p>
+          </div>
+          <div>
+            <div class="price" style="margin-bottom:10px;">₹${formatINR(p.price)}</div>
+            <button class="btn" type="button" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      openCart();
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderCart();
+    }
+
+    function toggleCart() {
+      document.getElementById("cartDrawer").classList.toggle("open");
+    }
+
+    function openCart() {
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const entries = Object.entries(cart);
+
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      if (entries.length === 0) {
+        container.innerHTML = '<div class="empty">Your cart is empty.</div>';
+      } else {
+        container.innerHTML = entries.map(([id, qty]) => {
+          const product = PRODUCTS.find(p => p.id === Number(id));
+          if (!product) return "";
+          const lineTotal = product.price * qty;
+          totalQty += qty;
+          totalPrice += lineTotal;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">${product.name}</div>
+                <div style="font-size:0.78rem;color:#555;">₹${formatINR(product.price)} each · Subtotal: ₹${formatINR(lineTotal)}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" onclick="changeQty(${product.id}, -1)">−</button>
+                <span style="min-width:20px;text-align:center;font-weight:600;">${qty}</span>
+                <button class="qty-btn" type="button" onclick="changeQty(${product.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("headerCount").textContent = totalQty;
+      document.getElementById("barCount").textContent = totalQty;
+      document.getElementById("barTotal").textContent = formatINR(totalPrice);
+      document.getElementById("drawerTotal").textContent = formatINR(totalPrice);
+    }
+
+    function bookOnWhatsApp(event) {
+      event.preventDefault();
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        alert("Please add at least one item to your cart.");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+
+      let lines = [];
+      let total = 0;
+
+      entries.forEach(([id, qty]) => {
+        const product = PRODUCTS.find(p => p.id === Number(id));
+        if (!product) return;
+        const subtotal = product.price * qty;
+        total += subtotal;
+        lines.push(`- ${product.name} x ${qty} = ₹${formatINR(subtotal)}`);
+      });
+
+      const message = [
+        "Hello Yameen & Umar Army Store, I would like to place an order:",
+        "",
+        ...lines,
+        "",
+        `Total: ₹${formatINR(total)}`,
+        `Name: ${name}`,
+        `Mobile: ${phone}`,
+        `Address: ${address}`
+      ].join("
+");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
